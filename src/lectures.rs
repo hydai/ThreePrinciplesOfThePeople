@@ -1,6 +1,16 @@
 //! 每講取一個可以改變條件的問題。情境中的數量是教學假設，講中自帶的算例另行標明。
 
-use crate::models::LandValuation;
+use crate::{
+    models::LandValuation,
+    三民主義::{
+        民權::{
+            第一講::{公共工程, 實際興辦, 決議制度},
+            第三講::{人像, 立足與頭頂},
+            第五講::{司機選路, 路線},
+        },
+        民生::第三講::可出口糧食,
+    },
+};
 use std::collections::BTreeSet;
 
 pub struct Lecture {
@@ -92,18 +102,11 @@ fn learning_program(preserved_learning: bool, studies_science: bool) -> String {
     .into()
 }
 
-#[derive(Clone, Copy)]
-enum Sovereign {
-    Monarch,
-    People,
-}
-
-fn locate_power(sovereign: Sovereign) -> String {
-    match sovereign {
-        Sovereign::Monarch => "公共事務的最後決定權在君主，對應講中的君權。",
-        Sovereign::People => "人民有處理公共事務的政治力量，對應講中的民權。",
-    }
-    .into()
+fn public_works(制度: 決議制度) -> String {
+    use 公共工程::{修宮苑, 修水渠};
+    let 民意 = [修水渠, 修宮苑, 修水渠];
+    let 工程 = 實際興辦(制度, 修宮苑, &民意, 修宮苑);
+    format!("君主主張修宮苑，三位居民有兩位主張修水渠。實際興辦的工程是{工程:?}。")
 }
 
 fn freedom_to_set_tariffs(foreign_veto: bool) -> String {
@@ -114,11 +117,18 @@ fn freedom_to_set_tariffs(foreign_veto: bool) -> String {
     }
 }
 
-fn equality_diagram(feet: [i16; 2], heights: [i16; 2]) -> String {
-    let [left, right] = feet;
-    let [a, b] = heights;
-    let same_top = i32::from(left) + i32::from(a) == i32::from(right) + i32::from(b);
-    match (left == right, same_top) {
+fn equality_diagram(feet: [i32; 2], heights: [u32; 2]) -> String {
+    let figures = [
+        人像 {
+            立足處: feet[0],
+            身高: heights[0],
+        },
+        人像 {
+            立足處: feet[1],
+            身高: heights[1],
+        },
+    ];
+    match 立足與頭頂(&figures) {
         (true, _) => "兩人站在同一水平線，符合講中所說立足點的平等。",
         (false, true) => "兩人的頭頂齊平，腳下高度卻不同。這對應講中的「平頭」圖。",
         (false, false) => "兩人的立足點不同，頭頂也未齊平。",
@@ -135,12 +145,22 @@ fn representative_bill(assembly_passed: bool) -> String {
 }
 
 fn drive_to_hongkou(main_road_minutes: u16, detour_minutes: u16) -> String {
-    let (route, duration) = if main_road_minutes <= detour_minutes {
-        ("大路", main_road_minutes)
-    } else {
-        ("繞道", detour_minutes)
+    let route = |路名, 行車分鐘| 路線 {
+        路名,
+        通往: "虹口",
+        行車分鐘,
+        等候分鐘: 0,
     };
-    format!("乘客指定虹口，司機選擇{route}，預計 {duration} 分鐘抵達。")
+    let routes = [
+        route("大路", main_road_minutes),
+        route("繞道", detour_minutes),
+    ];
+    let chosen = 司機選路("虹口", &routes).expect("兩條路都通往虹口");
+    format!(
+        "乘客指定虹口，司機選擇{}，預計 {} 分鐘抵達。",
+        chosen.路名,
+        chosen.需時()
+    )
 }
 
 #[derive(Clone, Copy)]
@@ -182,12 +202,8 @@ fn land_settlement(declared: u64, later: u64) -> String {
     format!("地價從 {declared} 元變為 {later} 元，其中 {increment} 元是本例的漲價歸公額。")
 }
 
-fn grain_for_export(stock: u32, annual_need: u32) -> u64 {
-    u64::from(stock).saturating_sub(3 * u64::from(annual_need))
-}
-
 fn granary(stock: u32, annual_need: u32) -> String {
-    let export = grain_for_export(stock, annual_need);
+    let export = 可出口糧食(stock, annual_need);
     format!("先留三年口糧。在庫 {stock} 石、每年需 {annual_need} 石，可供出口 {export} 石。")
 }
 
@@ -299,11 +315,11 @@ pub const LECTURES: [Lecture; 16] = [
         thesis: "孫文從「民」「權」「政治」立論，以洪荒、神權、君權與民權的歷史敘事說明政治權力的來源如何改變。",
         anchor: "民權就是人民的政治力量",
         scenarios: [
-            scenario("君主對公共事務作最後決定", || {
-                locate_power(Sovereign::Monarch)
+            scenario("兩方意見相異，工程由君主裁決", || {
+                public_works(決議制度::君主裁決)
             }),
-            scenario("人民掌握政治的最後決定權", || {
-                locate_power(Sovereign::People)
+            scenario("兩方意見相異，工程交居民表決", || {
+                public_works(決議制度::人民表決)
             }),
         ],
     },
@@ -455,10 +471,10 @@ mod tests {
 
     #[test]
     fn three_year_reserve_includes_the_boundary() {
-        assert_eq!(grain_for_export(299, 100), 0);
-        assert_eq!(grain_for_export(300, 100), 0);
-        assert_eq!(grain_for_export(301, 100), 1);
-        assert_eq!(grain_for_export(u32::MAX, u32::MAX), 0);
+        assert_eq!(可出口糧食(299, 100), 0);
+        assert_eq!(可出口糧食(300, 100), 0);
+        assert_eq!(可出口糧食(301, 100), 1);
+        assert_eq!(可出口糧食(u32::MAX, u32::MAX), 0);
     }
 
     #[test]
