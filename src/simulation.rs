@@ -1,6 +1,6 @@
 use sanmin::book::Principle;
 use sanmin::models::{
-    Enterprise, GovernmentTask, LandValuation, NationalAssembly, Polity, PopularDecision,
+    AssemblyState, Enterprise, GovernmentTask, LandValuation, PolityState, PopularDecision,
     democracy_demo, livelihood_demo, nationalism_demo,
 };
 use sanmin::republic::{self, CITIZENS, NEW_RULE, OLD_RULE};
@@ -38,8 +38,12 @@ pub fn simulate(args: &[&str]) -> Result<String, String> {
         (Principle::Nationalism, []) => Ok(nationalism_demo()),
         (Principle::Democracy, []) => Ok(democracy_demo()),
         (Principle::Livelihood, []) => Ok(livelihood_demo()),
-        (Principle::Nationalism, steps) => nationalism(steps),
-        (Principle::Democracy, steps) => democracy(steps),
+        (Principle::Nationalism, steps) => {
+            CivicSession::Nationalism(Default::default()).run_steps(steps)
+        }
+        (Principle::Democracy, steps) => {
+            CivicSession::Democracy(Default::default()).run_steps(steps)
+        }
         (Principle::Livelihood, values) => livelihood(values),
     }
 }
@@ -102,105 +106,120 @@ fn republic_story(args: &[&str]) -> Result<String, String> {
     ))
 }
 
-fn run_steps<'a>(
-    steps: &[&'a str],
-    mut apply: impl FnMut(&'a str, &'a str) -> Result<String, &'static str>,
-) -> Result<String, String> {
-    let mut lines = Vec::with_capacity(steps.len());
-    for (index, step) in steps.iter().enumerate() {
-        let result = step
+pub(super) enum CivicSession {
+    Nationalism(AssemblyState<String>),
+    Democracy(PolityState<String>),
+}
+
+impl CivicSession {
+    pub(super) fn apply(&mut self, step: &str) -> Result<String, &'static str> {
+        let (action, value) = step
             .split_once('=')
             .map(|(action, value)| (action.trim(), value.trim()))
             .filter(|(action, value)| !action.is_empty() && !value.is_empty())
-            .ok_or("請以「操作=對象」指定步驟")
-            .and_then(|(action, value)| apply(action, value));
-        let label = format!("第 {} 步「{step}」", index + 1);
-        match result {
-            Ok(message) => lines.push(format!("{label}　{message}")),
-            Err(reason) => {
-                lines.push(format!("{label}失敗。{reason}。"));
-                return Err(lines.join("\n"));
-            }
+            .ok_or("請以「操作=對象」指定步驟")?;
+        match self {
+            Self::Nationalism(assembly) => national_step(assembly, action, value),
+            Self::Democracy(polity) => democratic_step(polity, action, value),
         }
     }
-    Ok(lines.join("\n"))
-}
 
-fn nationalism(steps: &[&str]) -> Result<String, String> {
-    let mut assembly = NationalAssembly::default();
-    run_steps(steps, |action, value| {
-        match action {
-            "登記" => {
-                let (clan, family) = value
-                    .split_once('/')
-                    .map(|(clan, family)| (clan.trim(), family.trim()))
-                    .filter(|(clan, family)| !clan.is_empty() && !family.is_empty())
-                    .ok_or("登記格式為「登記=宗族/家族」")?;
-                if !assembly.register_family(clan, family) {
-                    return Err("此家族已在該宗族登記");
+    fn run_steps(mut self, steps: &[&str]) -> Result<String, String> {
+        let mut lines = Vec::with_capacity(steps.len());
+        for (index, step) in steps.iter().enumerate() {
+            let result = self.apply(step);
+            let label = format!("第 {} 步「{step}」", index + 1);
+            match result {
+                Ok(message) => lines.push(format!("{label}　{message}")),
+                Err(reason) => {
+                    lines.push(format!("{label}失敗。{reason}。"));
+                    return Err(lines.join("\n"));
                 }
             }
-            "聯合" => {
-                if !assembly.join_assembly(value) {
-                    return Err("只有已登記家族且尚未加入的宗族可加入聯合團體");
-                }
-            }
-            _ => return Err("民族模擬可使用登記或聯合"),
         }
-        Ok(format!(
-            "聯合團體現涵蓋 {} 家。",
-            assembly.represented_families()
-        ))
-    })
+        Ok(lines.join("\n"))
+    }
 }
 
-fn democracy(steps: &[&str]) -> Result<String, String> {
-    let mut polity = Polity::default();
-    run_steps(steps, |action, value| {
-        let decision = match action {
-            "選舉" => PopularDecision::Elect(value),
-            "罷免" => PopularDecision::Recall(value),
-            "創製" | "創制" if value.contains('→') => {
-                return Err("創制請指定一個法名，箭頭供複決修法使用");
+fn national_step(
+    assembly: &mut AssemblyState<String>,
+    action: &str,
+    value: &str,
+) -> Result<String, &'static str> {
+    match action {
+        "登記" => {
+            let (clan, family) = value
+                .split_once('/')
+                .map(|(clan, family)| (clan.trim(), family.trim()))
+                .filter(|(clan, family)| !clan.is_empty() && !family.is_empty())
+                .ok_or("登記格式為「登記=宗族/家族」")?;
+            if !assembly.register_family(clan.to_owned(), family.to_owned()) {
+                return Err("此家族已在該宗族登記");
             }
-            "創製" | "創制" => PopularDecision::Enact(value),
-            "復決" | "複決" => match value.split_once('→') {
-                Some((old, new)) => {
-                    let (old, new) = (old.trim(), new.trim());
-                    if old.is_empty() || new.is_empty() || new.contains('→') {
-                        return Err("修法格式為「複決=舊法→新法」");
-                    }
-                    PopularDecision::Amend { old, new }
+        }
+        "聯合" => {
+            if !assembly.join_assembly(value.to_owned()) {
+                return Err("只有已登記家族且尚未加入的宗族可加入聯合團體");
+            }
+        }
+        _ => return Err("民族模擬可使用登記或聯合"),
+    }
+    Ok(format!(
+        "聯合團體現涵蓋 {} 家。",
+        assembly.represented_families()
+    ))
+}
+
+fn democratic_step(
+    polity: &mut PolityState<String>,
+    action: &str,
+    value: &str,
+) -> Result<String, &'static str> {
+    let decision = match action {
+        "選舉" => PopularDecision::Elect(value),
+        "罷免" => PopularDecision::Recall(value),
+        "創製" | "創制" if value.contains('→') => {
+            return Err("創制請指定一個法名，箭頭供複決修法使用");
+        }
+        "創製" | "創制" => PopularDecision::Enact(value),
+        "復決" | "複決" => match value.split_once('→') {
+            Some((old, new)) => {
+                let (old, new) = (old.trim(), new.trim());
+                if old.is_empty() || new.is_empty() || new.contains('→') {
+                    return Err("修法格式為「複決=舊法→新法」");
                 }
-                None => PopularDecision::Repeal(value),
-            },
-            "分工" => {
-                let task = match value {
-                    "行政" => GovernmentTask::Administer,
-                    "立法" => GovernmentTask::Legislate,
-                    "司法" => GovernmentTask::Adjudicate,
-                    "考試" => GovernmentTask::Examine,
-                    "監察" => GovernmentTask::Censure,
-                    _ => return Err("治權分為行政、立法、司法、考試、監察"),
-                };
-                return Ok(format!("由{}辦理。", task.responsible_yuan()));
+                PopularDecision::Amend { old, new }
             }
-            _ => return Err("民權模擬可使用選舉、罷免、創制、複決或分工"),
-        };
-        polity.apply(decision)?;
-        let state = match decision {
-            PopularDecision::Elect(_) | PopularDecision::Recall(_) => match polity.officeholder {
+            None => PopularDecision::Repeal(value),
+        },
+        "分工" => {
+            let task = match value {
+                "行政" => GovernmentTask::Administer,
+                "立法" => GovernmentTask::Legislate,
+                "司法" => GovernmentTask::Adjudicate,
+                "考試" => GovernmentTask::Examine,
+                "監察" => GovernmentTask::Censure,
+                _ => return Err("治權分為行政、立法、司法、考試、監察"),
+            };
+            return Ok(format!("由{}辦理。", task.responsible_yuan()));
+        }
+        _ => return Err("民權模擬可使用選舉、罷免、創制、複決或分工"),
+    };
+    polity.apply(decision)?;
+    let state = match decision {
+        PopularDecision::Elect(_) | PopularDecision::Recall(_) => {
+            match polity.officeholder.as_deref() {
                 Some(name) => format!("現由{name}任職。"),
                 None => "公職出缺。".to_owned(),
-            },
-            PopularDecision::Enact(law) => format!("《{law}》生效。"),
-            PopularDecision::Repeal(law) => format!("《{law}》已廢止。"),
-            PopularDecision::Amend { old, new } => {
-                format!("《{old}》已廢止，修正後的《{new}》生效。")
             }
-        };
-        Ok(state)
-    })
+        }
+        PopularDecision::Enact(law) => format!("《{law}》生效。"),
+        PopularDecision::Repeal(law) => format!("《{law}》已廢止。"),
+        PopularDecision::Amend { old, new } => {
+            format!("《{old}》已廢止，修正後的《{new}》生效。")
+        }
+    };
+    Ok(state)
 }
 
 fn amount(input: &str, field: &str) -> Result<u64, String> {

@@ -1,22 +1,28 @@
 //! 《三民主義》講演中的三個可操作案例。團體名稱、法案例子和示例稅率由本程式設定。
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::{
+    borrow::Borrow,
+    collections::{BTreeMap, BTreeSet},
+};
 
 /// 民族第五講以家族、宗族為組織基礎，再由各宗族聯合。
 /// 同一宗族內以家族名稱識別各家，重複登記只計一次。
+pub type NationalAssembly<'a> = AssemblyState<&'a str>;
+
+/// 名稱可借自批次資料，也可由互動過程自行持有。
 #[derive(Default)]
-pub struct NationalAssembly<'a> {
-    clans: BTreeMap<&'a str, BTreeSet<&'a str>>,
-    joined: BTreeSet<&'a str>,
+pub struct AssemblyState<Name> {
+    clans: BTreeMap<Name, BTreeSet<Name>>,
+    joined: BTreeSet<Name>,
 }
 
-impl<'a> NationalAssembly<'a> {
-    pub fn register_family(&mut self, clan: &'a str, family: &'a str) -> bool {
+impl<Name: Ord> AssemblyState<Name> {
+    pub fn register_family(&mut self, clan: Name, family: Name) -> bool {
         self.clans.entry(clan).or_default().insert(family)
     }
 
-    pub fn join_assembly(&mut self, clan: &'a str) -> bool {
-        self.clans.contains_key(clan) && self.joined.insert(clan)
+    pub fn join_assembly(&mut self, clan: Name) -> bool {
+        self.clans.contains_key(&clan) && self.joined.insert(clan)
     }
 
     pub fn represented_families(&self) -> usize {
@@ -49,22 +55,30 @@ pub enum PopularDecision<'a> {
     Amend { old: &'a str, new: &'a str },
 }
 
+pub type Polity<'a> = PolityState<&'a str>;
+
+/// 只有當選人與生效法律需要儲存，其他操作可以借用當下的輸入。
 #[derive(Default)]
-pub struct Polity<'a> {
-    pub officeholder: Option<&'a str>,
-    laws: BTreeSet<&'a str>,
+pub struct PolityState<Name> {
+    pub officeholder: Option<Name>,
+    laws: BTreeSet<Name>,
 }
 
-impl<'a> Polity<'a> {
-    pub fn apply(&mut self, decision: PopularDecision<'a>) -> Result<(), &'static str> {
+impl<Name: Ord + Borrow<str>> PolityState<Name> {
+    pub fn apply<'a>(&mut self, decision: PopularDecision<'a>) -> Result<(), &'static str>
+    where
+        Name: From<&'a str>,
+    {
         match decision {
-            PopularDecision::Elect(name) => self.officeholder = Some(name),
-            PopularDecision::Recall(name) if self.officeholder == Some(name) => {
+            PopularDecision::Elect(name) => self.officeholder = Some(Name::from(name)),
+            PopularDecision::Recall(name)
+                if self.officeholder.as_ref().map(Borrow::borrow) == Some(name) =>
+            {
                 self.officeholder = None;
             }
             PopularDecision::Recall(_) => return Err("被罷免者並未擔任此職"),
             PopularDecision::Enact(law) => {
-                if !self.laws.insert(law) {
+                if !self.laws.insert(Name::from(law)) {
                     return Err("法案已生效");
                 }
             }
@@ -84,7 +98,7 @@ impl<'a> Polity<'a> {
                     return Err("新法名稱已由其他現行法律使用");
                 }
                 self.laws.remove(old);
-                self.laws.insert(new);
+                self.laws.insert(Name::from(new));
             }
         }
         Ok(())
