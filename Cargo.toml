@@ -2,7 +2,7 @@
 name = "sanmin"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.100.1"
 description = "以 Rust 重寫孫文《三民主義》十六講"
 publish = false
 
