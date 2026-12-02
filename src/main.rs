@@ -1,3 +1,4 @@
+mod interactive;
 mod simulation;
 
 use sanmin::{
@@ -7,13 +8,15 @@ use sanmin::{
 use std::{
     env,
     fmt::Write as _,
-    io::{self, Write as _},
+    io::{self, IsTerminal, Write as _},
     process::ExitCode,
 };
 
 const USAGE: &str = "\
 三民主義 · 孫文講，Rust 推演
 
+  sanmin                          在終端機開啟互動選單
+  sanmin 互動                     明確進入互動選單
   sanmin 目錄                     列出十六講與題旨
   sanmin 讀 <自序|全書>           閱讀自序或全書
   sanmin 讀 <主義> <講次>         閱讀一講原文
@@ -55,7 +58,7 @@ fn contents() -> String {
         }
     }
     output.push_str(
-        "\n試讀一講　sanmin 讀 民族 1\n跑一講　　sanmin 推演 民生 3\n全部指令　sanmin --help\n",
+        "\n互動選單　cargo run -- 互動\n試讀一講　sanmin 讀 民族 1\n跑一講　　sanmin 推演 民生 3\n全部指令　sanmin --help\n",
     );
     output
 }
@@ -150,23 +153,30 @@ fn run(args: &[&str]) -> Result<String, String> {
 fn main() -> ExitCode {
     let args: Vec<_> = env::args().skip(1).collect();
     let args: Vec<_> = args.iter().map(String::as_str).collect();
-    match run(&args) {
-        Ok(mut output) => {
-            if !output.ends_with('\n') {
-                output.push('\n');
-            }
-            match io::stdout().lock().write_all(output.as_bytes()) {
-                Ok(()) => ExitCode::SUCCESS,
-                Err(e) if e.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
-                Err(e) => {
-                    eprintln!("{e}");
-                    ExitCode::FAILURE
+    let result = if args == ["互動"]
+        || (args.is_empty() && io::stdin().is_terminal() && io::stdout().is_terminal())
+    {
+        interactive::start(io::stdin().lock(), io::stdout().lock())
+    } else {
+        match run(&args) {
+            Ok(mut output) => {
+                if !output.ends_with('\n') {
+                    output.push('\n');
                 }
+                io::stdout().lock().write_all(output.as_bytes())
+            }
+            Err(message) => {
+                eprintln!("{message}");
+                return ExitCode::from(2);
             }
         }
-        Err(message) => {
-            eprintln!("{message}");
-            ExitCode::from(2)
+    };
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) if e.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("{e}");
+            ExitCode::FAILURE
         }
     }
 }
