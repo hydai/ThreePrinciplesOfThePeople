@@ -2,7 +2,15 @@
 
 孫文在廣州演講，黃昌穀筆記，鄒魯讀校。本版收錄作者自序及 1924 年實際講授的十六講，依民族六講、民權六講、民生四講排列。末講的版本附註說明，原定討論住、行的兩講未續講。[維基文庫固定版目錄](https://zh.wikisource.org/w/index.php?oldid=2257151) · [國立國父紀念館所收自序](https://sunology.yatsen.gov.tw/detail/0b026f7ef30f7dc0ef85f6cd8cad6e7b/) · [國立國父紀念館所收民生第四講](https://sunology.yatsen.gov.tw/detail/e2d030a27f61d1b066dcd73c0dff7f13/)
 
-正文以表列的繁體轉錄為準，每篇保留段落、換行、原有用字及底本附註。移除維基導覽模板、網站註解及授權模板，內部連結取其顯示文字。講次與日期取自各頁標頭。民權第三講的三個嵌圖位置各附專案編者的讀圖說明，圖檔存於下列路徑。維基文庫將孫文原作標示為公有領域，網站的文字貢獻依其授權條款使用。[維基文庫目錄及授權聲明](https://zh.wikisource.org/w/index.php?oldid=2257151) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant)
+## 講稿轉錄的授權與署名
+
+`corpus/` 的 17 個 `.txt` 檔收錄《三民主義》自序與十六講。孫文原作屬公有領域。維基文庫貢獻者的轉錄與校訂，以及 hydai 在本版新增的編校、圖說與文字補圖，以「姓名標示－相同方式分享 4.0 國際」（`CC-BY-SA-4.0`）提供。公有領域的部分可繼續自由使用。[維基文庫版權標示](https://zh.wikisource.org/wiki/三民主義) · [授權摘要](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) · [授權全文](../LICENSES/CC-BY-SA-4.0.txt)
+
+重用本版轉錄時，可以下列文字署名，並附上相應講次的固定版本連結。若有修改，請說明改動，並在分享改作時使用相同或相容的授權。
+
+> 《三民主義》（1924），孫文講演及自序，黃昌穀筆記，鄒魯讀校。中文維基文庫貢獻者轉錄、校訂，hydai 整理本版。轉錄與編修依 CC BY-SA 4.0 分享。[維基文庫版本目錄](https://zh.wikisource.org/w/index.php?oldid=2257151) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+本版保留底本段落、換行、原有用字與附註。整理時移除網站導覽、網站註解及授權模板，將內部連結轉為顯示文字，並從頁首擷取講次與日期。民權第三講的三個嵌圖位置另加讀圖說明，民權第六講依印本補入五權憲法文字圖。
 
 ## 各篇版本與檔案驗證
 
@@ -30,11 +38,13 @@
 
 ## 民權第三講附圖
 
-Great Brightstar 重繪的三張 SVG 均以 CC0 1.0 釋出。檔案保留 Commons 發布的原始位元組。[授權](https://creativecommons.org/publicdomain/zero/1.0/) · [國立國父紀念館所收民權第三講](https://sunology.yatsen.gov.tw/detail/70ee7ec51408bdf9b99e8287cecb97c6/)
+Great Brightstar 參照國立國父紀念館電子書庫重繪下列三張 SVG，並逐張以「CC0 1.0 通用公眾領域貢獻宣告」（`CC0-1.0`）釋出。任何人均可複製、修改及散布，包括商業用途，CC0 本身不要求署名。本版收錄 Commons 於 2020 年 6 月 3 日修正線條後的原始 SVG，檔案未經修改。[國立國父紀念館所收民權第三講](https://sunology.yatsen.gov.tw/detail/70ee7ec51408bdf9b99e8287cecb97c6/) · [CC0 摘要](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant) · [CC0 全文](../LICENSES/CC0-1.0.txt)
 
-- [三民主義民權主義第三講 第一圖不平等.svg](figures/democracy-3-1.svg)。[Commons 檔案紀錄](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E6%B0%91%E6%AC%8A%E4%B8%BB%E7%BE%A9%E7%AC%AC%E4%B8%89%E8%AC%9B_%E7%AC%AC%E4%B8%80%E5%9C%96%E4%B8%8D%E5%B9%B3%E7%AD%89.svg)
-- [三民主義民權主義第三講 第二圖假平等.svg](figures/democracy-3-2.svg)。[Commons 檔案紀錄](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E6%B0%91%E6%AC%8A%E4%B8%BB%E7%BE%A9%E7%AC%AC%E4%B8%89%E8%AC%9B_%E7%AC%AC%E4%BA%8C%E5%9C%96%E5%81%87%E5%B9%B3%E7%AD%89.svg)
-- [三民主義民權主義第三講 第三圖真平等.svg](figures/democracy-3-3.svg)。[Commons 檔案紀錄](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E6%B0%91%E6%AC%8A%E4%B8%BB%E7%BE%A9%E7%AC%AC%E4%B8%89%E8%AC%9B_%E7%AC%AC%E4%B8%89%E5%9C%96%E7%9C%9F%E5%B9%B3%E7%AD%89.svg)
+| 圖名 | 本版檔案 | SVG 作者 | 授權 | 來源 |
+| --- | --- | --- | --- | --- |
+| 第一圖不平等 | [democracy-3-1.svg](figures/democracy-3-1.svg) | Great Brightstar | CC0-1.0 | [Commons 檔案紀錄](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E6%B0%91%E6%AC%8A%E4%B8%BB%E7%BE%A9%E7%AC%AC%E4%B8%89%E8%AC%9B_%E7%AC%AC%E4%B8%80%E5%9C%96%E4%B8%8D%E5%B9%B3%E7%AD%89.svg) |
+| 第二圖假平等 | [democracy-3-2.svg](figures/democracy-3-2.svg) | Great Brightstar | CC0-1.0 | [Commons 檔案紀錄](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E6%B0%91%E6%AC%8A%E4%B8%BB%E7%BE%A9%E7%AC%AC%E4%B8%89%E8%AC%9B_%E7%AC%AC%E4%BA%8C%E5%9C%96%E5%81%87%E5%B9%B3%E7%AD%89.svg) |
+| 第三圖真平等 | [democracy-3-3.svg](figures/democracy-3-3.svg) | Great Brightstar | CC0-1.0 | [Commons 檔案紀錄](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E6%B0%91%E6%AC%8A%E4%B8%BB%E7%BE%A9%E7%AC%AC%E4%B8%89%E8%AC%9B_%E7%AC%AC%E4%B8%89%E5%9C%96%E7%9C%9F%E5%B9%B3%E7%AD%89.svg) |
 
 ## 民權第六講補圖
 

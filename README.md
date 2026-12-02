@@ -52,3 +52,11 @@ shasum -a 256 -c corpus/SHA256SUMS
 ```
 
 想用選單翻閱原文、替三人共和國投票或自行試算地價，在終端機執行 `cargo run` 即可。[互動選單與指令](docs/命令列.md)
+
+## 授權
+
+| 內容 | 使用條款 |
+| --- | --- |
+| 原創 Rust 程式碼、測試與文件中的 Rust 範例 | **MIT**。重用程式碼時請保留著作權與授權聲明。[MIT 全文](LICENSE) |
+| `corpus/` 的 17 篇講稿轉錄、編校與補註 | **CC BY-SA 4.0**。轉載請保留署名、來源及授權連結，註明所作修改。分享改作時須依相同或相容的授權釋出。孫文原作屬公有領域。[逐篇來源與署名](corpus/SOURCES.md) · [授權全文](LICENSES/CC-BY-SA-4.0.txt) |
+| `corpus/figures/` 的三張「平等」圖 | Great Brightstar 重繪，以 **CC0 1.0** 釋出，可複製、修改與再散布，包括商業使用。[逐圖來源](corpus/SOURCES.md#民權第三講附圖) · [CC0 全文](LICENSES/CC0-1.0.txt) |
