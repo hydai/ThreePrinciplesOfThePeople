@@ -50,12 +50,50 @@ fn arguments_and_scenarios_can_be_selected_from_the_command_line() {
 }
 
 #[test]
+fn republic_ballots_determine_the_law_applied_to_the_same_sale() {
+    for (ballots, law, settlement) in [
+        (
+            ["000", "001", "010", "100"],
+            "成交適用《增值歸地主》",
+            "地主實收 160 元，公庫入帳 0 元",
+        ),
+        (
+            ["011", "101", "110", "111"],
+            "成交適用《自然漲價歸公》",
+            "地主實收 120 元，公庫入帳 40 元",
+        ),
+    ] {
+        for ballot in ballots {
+            let result = success(&["模擬", "共和國", ballot]);
+            assert!(result.contains(law), "{ballot}: {result}");
+            assert!(result.contains(settlement), "{ballot}: {result}");
+        }
+    }
+}
+
+#[test]
+fn republic_default_matches_110_and_points_back_to_both_lectures() {
+    let result = success(&["模擬", "共和國"]);
+    assert_eq!(result, success(&["模擬", "共和國", "110"]));
+    assert!(result.contains("讀 民權 6"));
+    assert!(result.contains("讀 民生 2"));
+    assert!(success(&["模擬"]).contains("模擬 共和國"));
+    assert!(success(&["--help"]).contains("模擬 共和國"));
+}
+
+#[test]
 fn invalid_input_returns_a_diagnostic_and_failure_status() {
     for args in [
         &["讀", "民生", "5"][..],
         &["導讀", "自序", "0"],
         &["推演", "民權", "6", "3"],
         &["模擬", "民生", "10000", "1000000", "-1"],
+        &["模擬", "共和國", ""],
+        &["模擬", "共和國", "10"],
+        &["模擬", "共和國", "1110"],
+        &["模擬", "共和國", "012"],
+        &["模擬", "共和國", "票"],
+        &["模擬", "共和國", "110", "100"],
     ] {
         let output = invoke(args);
         assert_eq!(output.status.code(), Some(2));
