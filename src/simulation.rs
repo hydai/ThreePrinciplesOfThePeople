@@ -3,6 +3,7 @@ use sanmin::models::{
     Enterprise, GovernmentTask, LandValuation, NationalAssembly, Polity, PopularDecision,
     democracy_demo, livelihood_demo, nationalism_demo,
 };
+use sanmin::republic::{self, CITIZENS, NEW_RULE, OLD_RULE};
 
 pub const HELP: &str = "\
 單獨指定主義即可執行內建示範，也可以輸入自己的資料。
@@ -13,17 +14,23 @@ pub const HELP: &str = "\
 模擬 民權 分工=行政 分工=立法 分工=司法 分工=考試 分工=監察
 模擬 民生 10000 1000000 1
 模擬 民生 資本 4000 5
+模擬 共和國 110
+模擬 共和國 100
 
 民族與民權從空白狀態開始，依參數順序執行。
 三個主義皆可用簡稱或全名。創製亦作創制，復決亦作複決。
 複決輸入單一法名表示廢止，以箭頭連接舊、新法名表示修正。
 地價試算依序輸入申報素地價、後來素地價、示例年稅率，建物等人工改良另行補償。
-資本試算依序輸入淨收益、示例所得稅率。金額以整元計，稅率以整數百分比計。";
+資本試算依序輸入淨收益、示例所得稅率。金額以整元計，稅率以整數百分比計。
+共和國的三張複決票依阿山、阿海、阿禾排序，1 為贊成，0 為反對，預設為 110。";
 
 pub fn simulate(args: &[&str]) -> Result<String, String> {
     let Some((name, values)) = args.split_first() else {
         return Ok(HELP.to_owned());
     };
+    if *name == "共和國" {
+        return republic_story(values);
+    }
     let principle = name
         .parse::<Principle>()
         .map_err(|error| format!("{error}\n{HELP}"))?;
@@ -35,6 +42,64 @@ pub fn simulate(args: &[&str]) -> Result<String, String> {
         (Principle::Democracy, steps) => democracy(steps),
         (Principle::Livelihood, values) => livelihood(values),
     }
+}
+
+fn republic_story(args: &[&str]) -> Result<String, String> {
+    const BALLOT_HELP: &str =
+        "請輸入三張複決票，例如「模擬 共和國 110」。依阿山、阿海、阿禾排序，1 贊成，0 反對。";
+    let input = match args {
+        [] => "110",
+        [input] => input,
+        _ => return Err(BALLOT_HELP.into()),
+    };
+    let digits: [u8; 3] = input.as_bytes().try_into().map_err(|_| BALLOT_HELP)?;
+    if !digits.iter().all(|digit| matches!(digit, b'0' | b'1')) {
+        return Err(BALLOT_HELP.into());
+    }
+    let votes = digits.map(|digit| digit == b'1');
+    let story = republic::simulate(votes)?;
+    let roster = CITIZENS
+        .into_iter()
+        .zip(votes)
+        .map(|((name, group), yes)| {
+            let vote = if yes { "贊成" } else { "反對" };
+            format!("{name}（{group}）{vote}")
+        })
+        .collect::<Vec<_>>()
+        .join("、");
+    let verdict = if story.referendum.passed() {
+        "通過"
+    } else {
+        "否決"
+    };
+    let republic::Sale {
+        rule,
+        base_land_value,
+        total_price,
+        improvements,
+        bare_land_value,
+        natural_increment,
+        owner,
+        public,
+    } = story.sale;
+    Ok(format!(
+        "共和國｜一票改變土地分帳\n\
+         民族　本例依《中國國民黨第一次全國代表大會宣言》的民族平等主張設計領票資格。三位公民每人每案一票。\n\
+         選舉　{election}，{representative}當選代表。\n\
+         複決　阿禾提出將現行《{OLD_RULE}》改為《{NEW_RULE}》。\n\
+         開票　{roster}。{referendum}，修法{verdict}。\n\
+         民生　成交總價 {total_price} 元，扣除私人改良 {improvements} 元，素地價為 {bare_land_value} 元。原素地價 {base_land_value} 元，自然增值 {natural_increment} 元。\n\
+         分帳　成交適用《{rule}》。地主實收 {owner} 元，公庫入帳 {public} 元。\n\
+         罷免　{recall}，代表席位{office}，現行地價法為《{final_rule}》。\n\
+         對讀　sanmin 讀 民權 6　／　sanmin 讀 民生 2\n\
+         人物、金額與表決門檻為教學設定。贊成票多於反對票即通過。",
+        election = story.election,
+        representative = story.representative,
+        referendum = story.referendum,
+        recall = story.recall,
+        office = story.final_officeholder.unwrap_or("出缺"),
+        final_rule = story.final_rule,
+    ))
 }
 
 fn run_steps<'a>(
