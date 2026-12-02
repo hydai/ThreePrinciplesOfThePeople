@@ -6,6 +6,9 @@ pub mod 自序;
 #[path = "民族/mod.rs"]
 pub mod 民族;
 
+#[path = "民權/mod.rs"]
+pub mod 民權;
+
 /// 段首定位原文，題旨指出本節要回答的問題，函式演示實際論證或檢讀史料。
 pub struct 節 {
     pub 段首: &'static str,
