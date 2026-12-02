@@ -40,11 +40,13 @@ pub fn nationalism_demo() -> String {
 
 /// 民權第六講將對人的選舉、罷免和對法的創制、複決交給人民。
 /// 此處以一項公職和具名的法案記錄人民已議決的結果。
+#[derive(Clone, Copy)]
 pub enum PopularDecision<'a> {
     Elect(&'a str),
     Recall(&'a str),
     Enact(&'a str),
     Repeal(&'a str),
+    Amend { old: &'a str, new: &'a str },
 }
 
 #[derive(Default)]
@@ -70,6 +72,19 @@ impl<'a> Polity<'a> {
                 if !self.laws.remove(law) {
                     return Err("查無這項現行法律");
                 }
+            }
+            PopularDecision::Amend { old, new } => {
+                if !self.has_law(old) {
+                    return Err("查無這項現行法律");
+                }
+                if old == new {
+                    return Err("請為新版本指定不同名稱");
+                }
+                if self.has_law(new) {
+                    return Err("新法名稱已由其他現行法律使用");
+                }
+                self.laws.remove(old);
+                self.laws.insert(new);
             }
         }
         Ok(())
@@ -132,7 +147,7 @@ pub fn democracy_demo() -> String {
     report
 }
 
-/// 民生第二講的平均地權。兩個價格均為地價，建物價值另計。
+/// 民生第二講的平均地權。兩個價格均為素地價，建物等人工改良另行補償。
 #[derive(Clone, Copy)]
 pub struct LandValuation {
     pub declared: u64,
@@ -178,7 +193,7 @@ pub fn livelihood_demo() -> String {
     };
     let earnings = 1000;
     format!(
-        "民生第二講｜平均地權與節制資本\n地主自報地價 {} 元，政府得照價收買。示例稅率 1% 時，年稅 {} 元。\n講中的土地漲至 {later} 元時，漲價歸公 {} 元。\n以淨收益 {earnings} 元比較，私營事業按示例所得稅率 10% 繳 {} 元，國營鐵路的淨收益 {} 元歸公。",
+        "民生第二講｜平均地權與節制資本\n照價收買的素地價款為地主自報的 {} 元，建物等人工改良另行補償。示例稅率 1% 時，年稅 {} 元。\n講中的素地漲至 {later} 元時，漲價歸公 {} 元。\n以淨收益 {earnings} 元比較，私營事業按示例所得稅率 10% 繳 {} 元，國營鐵路的淨收益 {} 元歸公。",
         land.purchase_price(),
         land.annual_tax(1),
         land.public_increment(later),
@@ -190,6 +205,29 @@ pub fn livelihood_demo() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn amendments_replace_only_the_old_law_after_all_checks_pass() {
+        use PopularDecision::*;
+        let mut polity = Polity::default();
+        polity.apply(Enact("水利法")).unwrap();
+        polity.apply(Enact("教育法")).unwrap();
+        for (old, new) in [
+            ("公路法", "公路修正法"),
+            ("水利法", "水利法"),
+            ("水利法", "教育法"),
+        ] {
+            assert!(polity.apply(Amend { old, new }).is_err());
+            assert_eq!(polity.laws, BTreeSet::from(["水利法", "教育法"]));
+        }
+        polity
+            .apply(Amend {
+                old: "水利法",
+                new: "水利修正法",
+            })
+            .unwrap();
+        assert_eq!(polity.laws, BTreeSet::from(["水利修正法", "教育法"]));
+    }
 
     #[test]
     fn joining_unites_registered_groups_without_counting_a_family_twice() {

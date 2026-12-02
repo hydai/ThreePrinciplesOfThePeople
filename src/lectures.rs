@@ -152,22 +152,22 @@ enum Controlled {
 #[derive(Clone, Copy)]
 enum Operation {
     Establish,
-    Remove,
+    Reconsider,
 }
 
 fn popular_power(object: Controlled, operation: Operation) -> &'static str {
     match (object, operation) {
         (Controlled::Officeholder, Operation::Establish) => "選舉",
-        (Controlled::Officeholder, Operation::Remove) => "罷免",
+        (Controlled::Officeholder, Operation::Reconsider) => "罷免",
         (Controlled::Law, Operation::Establish) => "創製",
-        (Controlled::Law, Operation::Remove) => "複決",
+        (Controlled::Law, Operation::Reconsider) => "複決",
     }
 }
 
 fn four_powers(object: Controlled) -> String {
     let establish = popular_power(object, Operation::Establish);
-    let remove = popular_power(object, Operation::Remove);
-    format!("對此對象，人民可行使{establish}權與{remove}權。兩者都屬政權。")
+    let reconsider = popular_power(object, Operation::Reconsider);
+    format!("對此對象，人民可行使{establish}權與{reconsider}權。兩者都屬政權。")
 }
 
 fn cost_to_consumer(producer_price: u32, merchant_fee: u32, cooperative_cost: u32) -> String {
@@ -365,13 +365,13 @@ pub const LECTURES: [Lecture; 16] = [
     },
     Lecture {
         subject: "人民四權與政府五權",
-        thesis: "孫文提出人民以選舉、罷免、創製、複決管理政府，政府則以行政、立法、司法、考試、監察辦理政務。他把兩者分別稱為政權和治權。",
+        thesis: "孫文將選舉、罷免、創製、複決列為人民的政權。人民可用複決改訂既有法律，使新法取代舊法。政府的治權則分行政、立法、司法、考試、監察五項。",
         anchor: "選舉權、罷免權、創製權和復決權",
         scenarios: [
             scenario("人民要掌握公職人員的任免", || {
                 four_powers(Controlled::Officeholder)
             }),
-            scenario("人民要掌握法律的創立與存廢", || {
+            scenario("人民要掌握法律的創立與修廢", || {
                 four_powers(Controlled::Law)
             }),
         ],
@@ -476,10 +476,10 @@ mod tests {
     #[test]
     fn popular_powers_distinguish_officials_from_laws() {
         use Controlled::{Law, Officeholder};
-        use Operation::{Establish, Remove};
+        use Operation::{Establish, Reconsider};
         assert_eq!(popular_power(Officeholder, Establish), "選舉");
-        assert_eq!(popular_power(Officeholder, Remove), "罷免");
+        assert_eq!(popular_power(Officeholder, Reconsider), "罷免");
         assert_eq!(popular_power(Law, Establish), "創製");
-        assert_eq!(popular_power(Law, Remove), "複決");
+        assert_eq!(popular_power(Law, Reconsider), "複決");
     }
 }
