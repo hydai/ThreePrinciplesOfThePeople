@@ -6,27 +6,27 @@
 
 ## 各篇版本與檔案驗證
 
-表中 SHA-256 為本專案 UTF-8 文字檔的雜湊值，包含檔尾換行。可在專案根目錄執行 `shasum -a 256 corpus/*.txt` 獨立核對。
+在專案根目錄執行 `shasum -a 256 -c corpus/SHA256SUMS`，可一次核對 17 個 UTF-8 文字檔及 3 個 SVG 圖檔。文字檔包含檔尾換行。[SHA-256 清單](SHA256SUMS)
 
-| 篇名 | 署序／演講日 | 維基文庫固定版本 | 位元組 | SHA-256 |
-| --- | --- | --- | ---: | --- |
-| [自序](preface.txt) | 1924-03-30 | [2025254](https://zh.wikisource.org/w/index.php?oldid=2025254) | 1684 | `3efe199c016b681132b8929ce1b39c02dbc5b9031b5f586a6e846199df7f660c` |
-| [民族主義第一講](nationalism-1.txt) | 1924-01-27 | [2025253](https://zh.wikisource.org/w/index.php?oldid=2025253) | 27202 | `30008c78045fab8a75b175ba5174fa5fee928a200db264083958948774b4901f` |
-| [民族主義第二講](nationalism-2.txt) | 1924-02-03 | [2025252](https://zh.wikisource.org/w/index.php?oldid=2025252) | 28447 | `225494e3d94cc4e35b63071629ca8b9563e0db2434ef5ca22e13d4bf5db36ecf` |
-| [民族主義第三講](nationalism-3.txt) | 1924-02-10 | [2025251](https://zh.wikisource.org/w/index.php?oldid=2025251) | 23306 | `27cadba6b946fb53878a1bf5d71d91830090091eddd7b0375c07e48b9be71a6c` |
-| [民族主義第四講](nationalism-4.txt) | 1924-02-17 | [2025250](https://zh.wikisource.org/w/index.php?oldid=2025250) | 23917 | `21ad78a82fef446e39e7cd5d6b5e57a9b191730c79ad187c6992a2f691ab2551` |
-| [民族主義第五講](nationalism-5.txt) | 1924-02-24 | [2025249](https://zh.wikisource.org/w/index.php?oldid=2025249) | 21045 | `58355f545c896a21ee45b9a68d59902cc75a0aab8f2bed91adf4349e441e02ff` |
-| [民族主義第六講](nationalism-6.txt) | 1924-03-02 | [2459825](https://zh.wikisource.org/w/index.php?oldid=2459825) | 28083 | `879ede0f92194c6a7c39852c30a997463dbbc97f34804eecc232ffac78ff7b45` |
-| [民權主義第一講](democracy-1.txt) | 1924-03-09 | [2537166](https://zh.wikisource.org/w/index.php?oldid=2537166) | 36825 | `5b37c79df8251c31483c03a92cfe8151a77ec5c2865bea9163224b7cd81beb74` |
-| [民權主義第二講](democracy-2.txt) | 1924-03-16 | [835214](https://zh.wikisource.org/w/index.php?oldid=835214) | 27039 | `f591af5c0cb723afa22698ca8089bbf44031d1fefa5a43087e6c8ed68fcac6b3` |
-| [民權主義第三講](democracy-3.txt) | 1924-03-23 | [2025256](https://zh.wikisource.org/w/index.php?oldid=2025256) | 31930 | `36457c4c0c77f7d1d154e6730476375779d2557f593539c25c53cb9ff595a98f` |
-| [民權主義第四講](democracy-4.txt) | 1924-04-13 | [2025257](https://zh.wikisource.org/w/index.php?oldid=2025257) | 33651 | `b6ebc6ffe2ddb6ef6ef4774b73aa901dab259b81ff335f7ccde60802421eb586` |
-| [民權主義第五講](democracy-5.txt) | 1924-04-20 | [2541030](https://zh.wikisource.org/w/index.php?oldid=2541030) | 41679 | `ee41584fcae4ceb528455ba57ddbe6fc277118f48948ba224048e2be5a8f0d2c` |
-| [民權主義第六講](democracy-6.txt) | 1924-04-26 | [2025259](https://zh.wikisource.org/w/index.php?oldid=2025259) | 45842 | `f1f187accb5cdfe08982d6d224e944c42e57a3b6d23fe40ea212e8eccb0b2fad` |
-| [民生主義第一講](livelihood-1.txt) | 1924-08-03 | [2025260](https://zh.wikisource.org/w/index.php?oldid=2025260) | 47733 | `2fdad8da6b4b0e46a2bedc9e0b9848239860467fa15025ec636ee03723df205c` |
-| [民生主義第二講](livelihood-2.txt) | 1924-08-10 | [2025261](https://zh.wikisource.org/w/index.php?oldid=2025261) | 36537 | `18f4500713cfefa71c71ac32684a88b8783214aecf466986393627637c41df6d` |
-| [民生主義第三講](livelihood-3.txt) | 1924-08-17 | [2296536](https://zh.wikisource.org/w/index.php?oldid=2296536) | 38304 | `490226e777e929528e22991ba82e451e22b5e1a312c42abd30c981f465d320ac` |
-| [民生主義第四講](livelihood-4.txt) | 1924-08-24 | [2025263](https://zh.wikisource.org/w/index.php?oldid=2025263) | 32833 | `2cd64f38ec0ce82bd087fe0d2d04bfc263090063ac1eaa41bdc44c7ec1214c62` |
+| 篇名 | 署序／演講日 | 維基文庫固定版本 | 位元組 |
+| --- | --- | --- | ---: |
+| [自序](preface.txt) | 1924-03-30 | [2025254](https://zh.wikisource.org/w/index.php?oldid=2025254) | 1684 |
+| [民族主義第一講](nationalism-1.txt) | 1924-01-27 | [2025253](https://zh.wikisource.org/w/index.php?oldid=2025253) | 27202 |
+| [民族主義第二講](nationalism-2.txt) | 1924-02-03 | [2025252](https://zh.wikisource.org/w/index.php?oldid=2025252) | 28447 |
+| [民族主義第三講](nationalism-3.txt) | 1924-02-10 | [2025251](https://zh.wikisource.org/w/index.php?oldid=2025251) | 23306 |
+| [民族主義第四講](nationalism-4.txt) | 1924-02-17 | [2025250](https://zh.wikisource.org/w/index.php?oldid=2025250) | 23917 |
+| [民族主義第五講](nationalism-5.txt) | 1924-02-24 | [2025249](https://zh.wikisource.org/w/index.php?oldid=2025249) | 21045 |
+| [民族主義第六講](nationalism-6.txt) | 1924-03-02 | [2459825](https://zh.wikisource.org/w/index.php?oldid=2459825) | 28083 |
+| [民權主義第一講](democracy-1.txt) | 1924-03-09 | [2537166](https://zh.wikisource.org/w/index.php?oldid=2537166) | 36825 |
+| [民權主義第二講](democracy-2.txt) | 1924-03-16 | [835214](https://zh.wikisource.org/w/index.php?oldid=835214) | 27039 |
+| [民權主義第三講](democracy-3.txt) | 1924-03-23 | [2025256](https://zh.wikisource.org/w/index.php?oldid=2025256) | 31930 |
+| [民權主義第四講](democracy-4.txt) | 1924-04-13 | [2025257](https://zh.wikisource.org/w/index.php?oldid=2025257) | 33651 |
+| [民權主義第五講](democracy-5.txt) | 1924-04-20 | [2541030](https://zh.wikisource.org/w/index.php?oldid=2541030) | 41679 |
+| [民權主義第六講](democracy-6.txt) | 1924-04-26 | [2025259](https://zh.wikisource.org/w/index.php?oldid=2025259) | 45842 |
+| [民生主義第一講](livelihood-1.txt) | 1924-08-03 | [2025260](https://zh.wikisource.org/w/index.php?oldid=2025260) | 47733 |
+| [民生主義第二講](livelihood-2.txt) | 1924-08-10 | [2025261](https://zh.wikisource.org/w/index.php?oldid=2025261) | 36537 |
+| [民生主義第三講](livelihood-3.txt) | 1924-08-17 | [2296536](https://zh.wikisource.org/w/index.php?oldid=2296536) | 38304 |
+| [民生主義第四講](livelihood-4.txt) | 1924-08-24 | [2025263](https://zh.wikisource.org/w/index.php?oldid=2025263) | 32833 |
 
 ## 民權第三講附圖
 
