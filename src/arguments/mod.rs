@@ -32,7 +32,7 @@ impl fmt::Display for Role {
 }
 
 pub struct Step {
-    anchor: &'static str,
+    pub(crate) anchor: &'static str,
     pub role: Role,
     pub claim: &'static str,
 }
