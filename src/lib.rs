@@ -4,3 +4,4 @@ pub mod arguments;
 pub mod book;
 pub mod lectures;
 pub mod models;
+pub mod republic;
