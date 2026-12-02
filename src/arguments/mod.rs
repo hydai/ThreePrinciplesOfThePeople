@@ -1,0 +1,153 @@
+//! 段首錨點把編者的論證綱要連回連續的原文。圖說、演講附記與檔尾換行都在所屬段內。
+mod democracy;
+mod livelihood;
+mod nationalism;
+
+use crate::book::{Chapter, PREFACE, Principle};
+use std::fmt;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Role {
+    Definition,
+    Claim,
+    Evidence,
+    Analogy,
+    Objection,
+    Proposal,
+    Note,
+}
+
+impl fmt::Display for Role {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::Definition => "釋義",
+            Self::Claim => "立論",
+            Self::Evidence => "舉證",
+            Self::Analogy => "比喻",
+            Self::Objection => "辨難",
+            Self::Proposal => "主張",
+            Self::Note => "附記",
+        })
+    }
+}
+
+pub struct Step {
+    anchor: &'static str,
+    pub role: Role,
+    pub claim: &'static str,
+}
+
+const fn step(anchor: &'static str, role: Role, claim: &'static str) -> Step {
+    Step {
+        anchor,
+        role,
+        claim,
+    }
+}
+
+pub struct Passage {
+    pub step: &'static Step,
+    pub first_paragraph: usize,
+    pub last_paragraph: usize,
+    pub text: &'static str,
+}
+
+pub(crate) fn outlines(principle: Principle) -> &'static [&'static [Step]] {
+    match principle {
+        Principle::Nationalism => &nationalism::OUTLINES,
+        Principle::Democracy => &democracy::OUTLINES,
+        Principle::Livelihood => &livelihood::OUTLINES,
+    }
+}
+
+impl Chapter {
+    pub fn passages(&self) -> Result<Vec<Passage>, String> {
+        align(self.transcript.text, self.outline)
+    }
+}
+
+pub fn preface_passages() -> Result<Vec<Passage>, String> {
+    const STEPS: &[Step] = &[
+        step(
+            "自《建國方略》",
+            Role::Evidence,
+            "孫文交代《國家建設》原擬八冊、各冊完稿程度，以及草稿與參考書在廣州兵變中焚毀的經過。",
+        ),
+        step(
+            "茲值國民黨改組",
+            Role::Proposal,
+            "改組後重開講席，由黃昌穀筆記、鄒魯讀校。孫文解釋先印民族主義的緣由，並請讀者補其闕遺。",
+        ),
+        step("民國十三年三月三十日", Role::Note, "署序日期、地點與用印。"),
+    ];
+    align(PREFACE.text, STEPS)
+}
+
+fn align(text: &'static str, steps: &'static [Step]) -> Result<Vec<Passage>, String> {
+    // 每個位置也是前一段群的結尾。保留分隔符，讓所有切片相接可還原全文。
+    let mut starts = Vec::with_capacity(steps.len() + 1);
+    let mut byte = 0;
+    let mut paragraph_count = 0;
+    for paragraph in text.split_inclusive("\n\n") {
+        let next = steps.get(starts.len());
+        if next.is_some_and(|s| paragraph.trim_start().starts_with(s.anchor)) {
+            starts.push((paragraph_count, byte));
+        }
+        paragraph_count += 1;
+        byte += paragraph.len();
+    }
+    if let Some(missing) = steps.get(starts.len()) {
+        return Err(format!("講稿段首無法對應「{}」", missing.anchor));
+    }
+    if starts.first() != Some(&(0, 0)) {
+        return Err("導讀缺少開篇段落".into());
+    }
+    starts.push((paragraph_count, byte));
+    Ok(steps
+        .iter()
+        .zip(starts.windows(2))
+        .map(|(step, bounds)| {
+            let (first, start) = bounds[0];
+            let (last, end) = bounds[1];
+            Passage {
+                step,
+                first_paragraph: first + 1,
+                last_paragraph: last,
+                text: &text[start..end],
+            }
+        })
+        .collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn check(original: &str, passages: &[Passage]) {
+        let reassembled: String = passages.iter().map(|p| p.text).collect();
+        assert_eq!(original, reassembled);
+        for passage in passages {
+            assert!(passage.first_paragraph <= passage.last_paragraph);
+            assert_eq!(
+                original
+                    .split("\n\n")
+                    .filter(|p| p.trim_start().starts_with(passage.step.anchor))
+                    .count(),
+                1,
+                "{}",
+                passage.step.anchor
+            );
+        }
+    }
+
+    #[test]
+    fn following_every_argument_reconstructs_the_entire_edition() {
+        check(PREFACE.text, &preface_passages().unwrap());
+        for chapter in Principle::ALL.into_iter().flat_map(Principle::chapters) {
+            let passages = chapter
+                .passages()
+                .unwrap_or_else(|e| panic!("{chapter}：{e}"));
+            check(chapter.transcript.text, &passages);
+        }
+    }
+}
