@@ -86,7 +86,7 @@ fn 辨認三幅平等圖() {
     assert_eq!(立足與頭頂(&[高, 矮]), (true, false));
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 職業 {
     農,
     工,
@@ -95,6 +95,7 @@ enum 職業 {
 /// 原文第 13–15 段。
 fn 職業能否跨出父業() {
     use 職業::*;
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 用人 {
         子承父業,
         可轉業,
@@ -117,7 +118,7 @@ fn 職業能否跨出父業() {
 
 /// 原文第 16–19 段。
 fn 宣言頒布後誰還被排除() {
-    #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 人身地位 {
         自由,
         為人所有,

@@ -35,7 +35,7 @@ const fn scenario(label: &'static str, evaluate: fn() -> String) -> Scenario {
     Scenario { label, evaluate }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum GroupFormation {
     SharedCustoms,
     PoliticalConquest,
@@ -163,13 +163,13 @@ fn drive_to_hongkou(main_road_minutes: u16, detour_minutes: u16) -> String {
     )
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum Controlled {
     Officeholder,
     Law,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum Operation {
     Establish,
     Reconsider,

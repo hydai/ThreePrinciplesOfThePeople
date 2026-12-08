@@ -8,7 +8,8 @@
 use crate::三民主義::節;
 use std::collections::BTreeSet;
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+// 次序只供 BTreeSet 排列，不表示高下。
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 enum 事物 {
     鐵路,
     電報,
@@ -37,7 +38,8 @@ fn 技術更新能否替制度解題() {
     assert!(!過半(&受賄後的票));
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+// 次序只供 BTreeSet 排列，不表示高下。
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 enum 政務 {
     築路,
     疏渠,
@@ -56,6 +58,7 @@ fn 人民所盼與政府可辦() {
 
 /// 原文第 11–13 段。
 fn 將政治權交給全體人民() {
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 享有政權者 {
         先覺者,
         全體國民,

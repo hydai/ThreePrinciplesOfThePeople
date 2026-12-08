@@ -176,12 +176,12 @@ fn 九權各從哪裡來() {
     // 按本講的比較，彈劾在歐美由立法機關兼掌，英國的考試只及普通文官。
     // 孫文舉中國的御史、諫議大夫、歷代考試說明這兩事也可各自成權。
     // 以同一批案子比較兩種分工。把普通文官的用人部門簡寫成「行政」，是本例的設計。
-    #[derive(Clone, Copy)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 分權 {
         三權兼辦,
         五權分立,
     }
-    #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 案件 {
         議決預算,
         彈劾官吏,
@@ -223,7 +223,7 @@ fn 九權各從哪裡來() {
 fn 權力類別與尚待立法的程序() {
     use 直接政權::*;
     // 留學生用五權憲法回答「人民有何權」。分屬不同型別，辦事的機關便不會被列進這張清單。
-    #[derive(Debug, PartialEq, Eq)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 審議 {
         待立法,
         未達門檻,

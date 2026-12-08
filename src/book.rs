@@ -5,7 +5,7 @@ use crate::{
 };
 use std::{fmt, ops::Range, str::FromStr};
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Principle {
     Nationalism,
     Democracy,

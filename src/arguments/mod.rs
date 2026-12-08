@@ -6,7 +6,7 @@ mod nationalism;
 use crate::book::{Chapter, PREFACE, Principle};
 use std::fmt;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Role {
     Definition,
     Claim,

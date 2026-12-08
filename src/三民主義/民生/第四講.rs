@@ -60,7 +60,7 @@ fn 停止進口時紗廠為何賺錢() {
     // 原講追問，既同用機器，又有較低工資，外布何以占優？下一節把稅逐道算進來。
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum 布匹來處 {
     洋布,
     土布,

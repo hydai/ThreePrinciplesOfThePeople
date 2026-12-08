@@ -110,7 +110,7 @@ impl<Name: Ord + Borrow<str>> PolityState<Name> {
 }
 
 /// 民權第六講的五個治權及其職掌。
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum GovernmentTask {
     Administer,
     Legislate,

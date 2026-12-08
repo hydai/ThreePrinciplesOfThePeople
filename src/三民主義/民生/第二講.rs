@@ -47,7 +47,7 @@ fn 地主沒有開路也會得利() {
 
 /// 原文第 11–14 段。
 fn 盟誓得和行為對讀() {
-    #[derive(Clone, Copy, PartialEq)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 政治選擇 {
         接受共和,
         擁立新帝,

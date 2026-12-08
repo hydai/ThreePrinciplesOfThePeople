@@ -5,7 +5,7 @@
 use crate::三民主義::節;
 use std::collections::BTreeSet;
 
-#[derive(Clone, Copy, PartialEq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 宗旨 {
     反清復明,
     保護清室,
@@ -23,7 +23,7 @@ fn 洪門的名字還在宗旨卻變過() {
     // 《民報》與保皇派論戰，保皇派也有漢人。講者以這個轉折為民族意識失落的證據。
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 記憶 {
     書面記載,
     口述片段,

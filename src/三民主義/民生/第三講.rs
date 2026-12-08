@@ -33,7 +33,7 @@ fn 有糧還要買得起() {
     assert_eq!(吃不起的戶數(1), 0);
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum 耕作制度 {
     佃耕六成地租,
     耕者有其田,

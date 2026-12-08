@@ -4,13 +4,13 @@
 //! 對讀底本 `corpus/nationalism-1.txt`。
 use crate::三民主義::節;
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 主張 {
     民族,
     民權,
     民生,
 }
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 所求平等 {
     國與國的地位,
     人民參政的地位,
@@ -124,7 +124,7 @@ fn 政治版圖與民族分布交錯() {
     // 香港受英人管轄，居民的共同生活仍然存在。講者稱此分別為王道與霸道。
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 凝聚因素 {
     血統,
     生活,
@@ -165,7 +165,7 @@ fn 日本維新成為種族宿命說的反例() {
     // 帝國的版圖與英格蘭、威爾斯本部的三千八百萬人口，須分開比較。
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 對外方針 {
     擴張領土,
     援助受壓國家,

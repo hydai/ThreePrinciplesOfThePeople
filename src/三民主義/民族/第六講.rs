@@ -5,7 +5,7 @@
 use crate::三民主義::節;
 use std::collections::BTreeSet;
 
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 復興的功課 {
     認清處境,
     組織共同體,
@@ -55,7 +55,7 @@ fn 擴張所及與能否持久是兩個問題() {
     // 和平說明面對新文化時應逐項判斷哪些舊事物仍值得實行。
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 責任對象 {
     君主,
     國家人民,
@@ -112,7 +112,7 @@ fn 仁愛看實行而信義看履約() {
     // 列國在戰後舉行和平會議，也得從實行的結果來看和平是否可能。
 }
 
-#[derive(Clone, Copy, PartialEq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 大學工夫 {
     格物,
     致知,
@@ -159,7 +159,7 @@ fn 修身從與人共用的地方做起() {
     assert_eq!(保持整潔(true, true), 保持整潔(true, false));
 }
 
-#[derive(Clone, Copy, PartialEq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 技藝的用途 {
     航海,
     傳播文字,
@@ -217,7 +217,7 @@ fn 由發明追到後來誰在利用() {
 fn 新設的工廠可以直接用電() {
     // 分散用煤會佔用鐵路運力，妨礙農產外運。孫文以各自生火煮食比大鍋合煮，
     // 又舉美國集中供電的構想，主張直接學當下的電力、飛行技術。
-    #[derive(Clone, Copy)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 廠用動力 {
         各廠運煤,
         接電網,
@@ -235,7 +235,7 @@ fn 新設的工廠可以直接用電() {
     // 土地、資源的比較，提出中國可迎頭學習的期望，並未因此證成某個追趕年限。
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 對鄰邦的承諾 {
     尚待支援能力,
     協助對方自立,

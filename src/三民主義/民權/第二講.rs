@@ -8,7 +8,8 @@
 use crate::三民主義::節;
 use std::collections::BTreeSet;
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+// 次序只供 BTreeSet 排列，不表示高下。
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum 行動 {
     通行,
     言論,
@@ -39,7 +40,7 @@ fn 散沙能移動而難成整體() {
     assert_eq!(可同時修渠人數(&相約修渠), 3);
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 困難 {
     不能遷居,
     不能發言,

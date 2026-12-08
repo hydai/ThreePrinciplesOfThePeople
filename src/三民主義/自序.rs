@@ -8,7 +8,7 @@
 
 use super::節;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 原稿進度 {
     已脫稿,
     大部草就,

@@ -64,7 +64,7 @@ fn 和約能否兌現戰時許諾() {
     assert_eq!(仍須自行爭取.len(), 許諾自決的對象.len());
 }
 
-#[derive(Clone, Copy, PartialEq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 俄國與協約國 {
     共同參戰,
     已單獨講和,
@@ -97,7 +97,7 @@ fn 反帝聯合的分界可以移動() {
     // 他希望各民族先取得自由平等，再有資格一起決定世界秩序。
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 鄰國表示 {
     要求獨立,
     主動遣使,
@@ -121,7 +121,7 @@ fn 朝貢與治理須問誰有最後決定權() {
     assert_eq!(要求改變統治者, ["菲律賓"]);
     // 美國允菲人設議會仍未平息獨立要求。暹羅則有三層不同的材料：
     // 次長在公署的原話有條件；代表全國是孫文當時的推論；修約後的意願則是他後來的推測。
-    #[derive(PartialEq, Debug)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 證詞來源 {
         次長所言,
         孫文當時推論,
@@ -162,7 +162,7 @@ fn 領事的理由若一致適用() {
 fn 學觀察與實驗也保有自己的政治判斷() {
     // 講者以黃老、華胥氏之說與無政府思想對讀，以洪秀全的經濟制度作共產的例子；
     // 另一方面，他肯定倍根、牛頓的觀察與實驗。學會科學和能自主作決定要分別檢驗。
-    #[derive(Clone, Copy, PartialEq, Debug)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 決定權 {
         本國人民,
         外國強權,

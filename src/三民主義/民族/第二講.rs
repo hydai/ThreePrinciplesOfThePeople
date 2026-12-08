@@ -4,7 +4,7 @@
 //! 對讀底本 `corpus/nationalism-2.txt`。
 use crate::三民主義::節;
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum 壓力 {
     人口,
     政治,
@@ -21,7 +21,7 @@ fn 前兩次亡國的經驗缺少哪些條件() {
     assert!(!只靠舊經驗能回答(&[人口, 政治, 經濟]));
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 地位變化 {
     割讓,
     租借,

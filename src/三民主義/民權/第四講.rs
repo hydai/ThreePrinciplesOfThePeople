@@ -8,7 +8,8 @@
 use crate::三民主義::節;
 use std::collections::BTreeSet;
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+// 次序只供 BTreeSet 排列，不表示高下。
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum 直接政權 {
     選舉,
     罷免,
@@ -26,7 +27,8 @@ fn 推翻帝位後人民取得哪些權() {
     // 孫文告誡只從譯書認識歐美民權的聽眾，要盤點可操作的權，不能只看革命口號。
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+// 次序只供 BTreeSet 排列，不表示高下。
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 enum 公務 {
     幣制,
     對外訂約,
@@ -97,7 +99,7 @@ fn 中央的權限與人民的資格分別擴張() {
 
 /// 原文第 13–14 段。
 fn 當權者讓步與革命反轉() {
-    #[derive(PartialEq, Eq, Clone, Copy)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 國會地位 {
         君主專斷,
         代議,
@@ -129,6 +131,7 @@ fn 國營鐵路與政府權力() {
     };
     assert_eq!(能給付的養老保險(私營, 100), 10);
     assert_eq!(能給付的養老保險(Enterprise::Public, 100), 50);
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 改革 {
         收鐵路為國營,
         給予罷免權,

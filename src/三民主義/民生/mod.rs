@@ -2,7 +2,7 @@
 //! 各講沿講稿的段序排列。展示用的價格、產量和比例在各節註明出處。
 
 /// 孫文在食、衣兩講並舉的四項基本生活需要。
-#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum 生活需要 {
     食,
     衣,

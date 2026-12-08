@@ -7,12 +7,13 @@
 //! 對讀底本 `corpus/democracy-1.txt`。
 use crate::三民主義::節;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum 公共工程 {
     修水渠,
     修宮苑,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum 決議制度 {
     君主裁決,
     人民表決,
@@ -51,7 +52,7 @@ fn 看誰能決定眾人之事() {
     assert_eq!(實際興辦(決議制度::人民表決, 修水渠, &民意, 修水渠), 修宮苑);
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 生存之爭 {
     人與獸,
     人與天,
@@ -93,7 +94,7 @@ fn 同獵與常設職位() {
     assert_eq!(誰負責(夏季疏洪), Some("聚落的治水者"));
 }
 
-#[derive(PartialEq, Eq, Debug, Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 公共職能 {
     祭祀,
     治水,
@@ -140,6 +141,7 @@ fn 四期依爭執對象排列() {
 
 /// 原文第 17–18 段。
 fn 禪讓留下哪些民權問題() {
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     enum 交接 {
         傳子,
         禪讓,
@@ -176,7 +178,7 @@ fn 禪讓留下哪些民權問題() {
     // 政治理念、由在位者讓位、全民已有決定權，在這裡分層考察。
 }
 
-#[derive(Copy, Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum 國體 {
     君主,
     共和,
