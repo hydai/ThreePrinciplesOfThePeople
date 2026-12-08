@@ -3,6 +3,7 @@
 use std::{
     borrow::Borrow,
     collections::{BTreeMap, BTreeSet},
+    fmt::Write as _,
 };
 
 /// 民族第五講以家族、宗族為組織基礎，再由各宗族聯合。
@@ -144,11 +145,13 @@ pub fn democracy_demo() -> String {
     );
     polity.apply(Repeal("水利法")).expect("法案已生效");
     polity.apply(Recall("林代表")).expect("代表已就任");
-    report.push_str(&format!(
+    write!(
+        report,
         "\n人民複決廢止水利法後，現行法律共 {} 部。罷免後，該職{}。",
         polity.laws.len(),
         polity.officeholder.unwrap_or("出缺")
-    ));
+    )
+    .unwrap();
     for (task, example) in [
         (Administer, "施行水利政策"),
         (Legislate, "制定法律"),
@@ -156,7 +159,7 @@ pub fn democracy_demo() -> String {
         (Examine, "考選官員"),
         (Censure, "糾察官員"),
     ] {
-        report.push_str(&format!("\n{example}由{}辦理。", task.responsible_yuan()));
+        write!(report, "\n{example}由{}辦理。", task.responsible_yuan()).unwrap();
     }
     report
 }
