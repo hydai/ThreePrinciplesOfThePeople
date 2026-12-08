@@ -17,3 +17,4 @@ unreachable_pub = "warn"
 [lints.clippy]
 cast_possible_truncation = "warn"
 format_push_string = "warn"
+missing_errors_doc = "warn"
