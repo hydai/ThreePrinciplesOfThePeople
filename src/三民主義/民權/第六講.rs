@@ -91,6 +91,11 @@ fn 操縱機器與機器出力() {
 }
 
 /// 辦理一項已議決的民意，回傳人民行使的政權。既有法律的修正與廢止都屬復決。
+///
+/// # Errors
+///
+/// 決議與共同體現狀不合時，回傳 [`PolityState::apply`](crate::models::PolityState::apply)
+/// 的說明，共同體保持原樣。
 pub fn 辦理民意<'a>(
     共同體: &mut Polity<'a>,
     決議: PopularDecision<'a>,

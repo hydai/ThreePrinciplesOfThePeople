@@ -50,6 +50,11 @@ impl<'a> 票匭<'a> {
         }
     }
 
+    /// 替名冊上的公民在本案記下一票。
+    ///
+    /// # Errors
+    ///
+    /// 公民不在名冊上，或已在本案投過票時回傳錯誤，票數不變。
     pub fn 投票(&mut self, 公民: &str, 贊成: bool) -> Result<(), &'static str> {
         if !self.待投.remove(公民) {
             return Err("未列入名冊或已在本案投票");
@@ -149,6 +154,12 @@ pub struct Story {
 }
 
 /// 以固定的信任票、罷免票和同一筆土地交易，對照不同地價法複決票的效果。
+///
+/// # Errors
+///
+/// 任一步驟無法完成時，回傳該步驟的說明並停止推演：收票失敗、代表未當選、
+/// 法律無法創制或修正、罷免對象未任職、私人改良現值超過成交總價、公庫溢位，
+/// 或結算時沒有唯一有效的地價法。照目前的教學設定，八種複決票組合都能完成推演。
 pub fn simulate(votes: [bool; 3]) -> Result<Story, &'static str> {
     use PopularDecision::*;
     let mut polity = Polity::default();

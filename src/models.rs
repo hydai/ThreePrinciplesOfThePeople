@@ -66,6 +66,12 @@ pub struct PolityState<Name> {
 }
 
 impl<Name: Ord + Borrow<str>> PolityState<Name> {
+    /// 依人民的決議更新現任者與現行法律。
+    ///
+    /// # Errors
+    ///
+    /// 決議與現狀不合時回傳說明，現任者與法律都保持原樣：罷免的人並未任職、
+    /// 創制已生效的法律、廢止或修正查無的法律，或修正後的名稱與原名相同、已為其他現行法律所用。
     pub fn apply<'a>(&mut self, decision: PopularDecision<'a>) -> Result<(), &'static str>
     where
         Name: From<&'a str>,
