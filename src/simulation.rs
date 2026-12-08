@@ -5,7 +5,7 @@ use sanmin::models::{
 };
 use sanmin::republic::{self, CITIZENS, NEW_RULE, OLD_RULE};
 
-pub const HELP: &str = "\
+const HELP: &str = "\
 單獨指定主義即可執行內建示範，也可以輸入自己的資料。
 
 模擬 民族 登記=甲族/東村一家 登記=乙族/南村一家 聯合=甲族 聯合=乙族
@@ -24,7 +24,7 @@ pub const HELP: &str = "\
 資本試算依序輸入淨收益、示例所得稅率。金額以整元計，稅率以整數百分比計。
 共和國的三張複決票依阿山、阿海、阿禾排序，1 為贊成，0 為反對，預設為 110。";
 
-pub fn simulate(args: &[&str]) -> Result<String, String> {
+pub(super) fn simulate(args: &[&str]) -> Result<String, String> {
     let Some((name, values)) = args.split_first() else {
         return Ok(HELP.to_owned());
     };
