@@ -51,7 +51,7 @@ fn 看誰能決定眾人之事() {
     assert_eq!(實際興辦(決議制度::人民表決, 修水渠, &民意, 修水渠), 修宮苑);
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum 生存之爭 {
     人與獸,
     人與天,

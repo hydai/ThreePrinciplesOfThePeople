@@ -39,7 +39,7 @@ fn 散沙能移動而難成整體() {
     assert_eq!(可同時修渠人數(&相約修渠), 3);
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum 困難 {
     不能遷居,
     不能發言,

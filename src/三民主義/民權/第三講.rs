@@ -86,7 +86,7 @@ fn 辨認三幅平等圖() {
     assert_eq!(立足與頭頂(&[高, 矮]), (true, false));
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum 職業 {
     農,
     工,
