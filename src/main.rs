@@ -139,10 +139,14 @@ fn run(args: &[&str]) -> Result<String, String> {
             Ok(book)
         }
         ["讀", principle, n] => Ok(read(chapter(principle, n)?)),
-        ["導讀", "自序", section @ ..] => guide("自序", &preface_passages()?, section),
+        ["導讀", "自序", section @ ..] => {
+            let passages = preface_passages().map_err(|e| e.to_string())?;
+            guide("自序", &passages, section)
+        }
         ["導讀", principle, n, section @ ..] => {
             let ch = chapter(principle, n)?;
-            guide(&ch.to_string(), &ch.passages()?, section)
+            let passages = ch.passages().map_err(|e| e.to_string())?;
+            guide(&ch.to_string(), &passages, section)
         }
         ["推演", principle, n, selection @ ..] => run_lesson(chapter(principle, n)?, selection),
         ["模擬", args @ ..] => simulation::simulate(args),

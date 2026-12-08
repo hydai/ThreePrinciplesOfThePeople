@@ -1,6 +1,6 @@
 use super::{Menu, Result};
 use sanmin::{
-    arguments::{Passage, preface_passages},
+    arguments::{AlignError, Passage, preface_passages},
     book::{Chapter, PREFACE, Principle},
 };
 use std::io::{BufRead, Write};
@@ -78,11 +78,11 @@ fn open_preface<R: BufRead, W: Write>(menu: &mut Menu<R, W>) -> Result<()> {
 fn sections<R: BufRead, W: Write>(
     menu: &mut Menu<R, W>,
     title: &str,
-    passages: std::result::Result<Vec<Passage>, String>,
+    passages: std::result::Result<Vec<Passage>, AlignError>,
 ) -> Result<()> {
     let passages = match passages {
         Ok(passages) => passages,
-        Err(message) => return menu.show(&message),
+        Err(error) => return menu.show(&error.to_string()),
     };
     let labels: Vec<_> = passages
         .iter()

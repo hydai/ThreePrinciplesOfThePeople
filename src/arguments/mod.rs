@@ -54,6 +54,26 @@ pub struct Passage {
     pub text: &'static str,
 }
 
+/// 編者綱要的段首無法依序對上講稿。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AlignError {
+    /// 前一個段首之後找不到這個段首。
+    MissingAnchor(&'static str),
+    /// 第一個段首不在講稿開篇。
+    MissingOpening,
+}
+
+impl fmt::Display for AlignError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::MissingAnchor(anchor) => write!(f, "講稿段首無法對應「{anchor}」"),
+            Self::MissingOpening => f.write_str("導讀缺少開篇段落"),
+        }
+    }
+}
+
+impl std::error::Error for AlignError {}
+
 pub(crate) fn outlines(principle: Principle) -> &'static [&'static [Step]] {
     match principle {
         Principle::Nationalism => &nationalism::OUTLINES,
@@ -63,12 +83,22 @@ pub(crate) fn outlines(principle: Principle) -> &'static [&'static [Step]] {
 }
 
 impl Chapter {
-    pub fn passages(&self) -> Result<Vec<Passage>, String> {
+    /// 依編者綱要把本講講稿切成各節。
+    ///
+    /// # Errors
+    ///
+    /// 綱要的段首無法依序在講稿中找到時，回傳 [`AlignError`]。
+    pub fn passages(&self) -> Result<Vec<Passage>, AlignError> {
         align(self.transcript.text, self.outline)
     }
 }
 
-pub fn preface_passages() -> Result<Vec<Passage>, String> {
+/// 依成書經過把自序切成各節。
+///
+/// # Errors
+///
+/// 段首無法依序在自序中找到時，回傳 [`AlignError`]。
+pub fn preface_passages() -> Result<Vec<Passage>, AlignError> {
     const STEPS: &[Step] = &[
         step(
             "自《建國方略》",
@@ -85,7 +115,7 @@ pub fn preface_passages() -> Result<Vec<Passage>, String> {
     align(PREFACE.text, STEPS)
 }
 
-fn align(text: &'static str, steps: &'static [Step]) -> Result<Vec<Passage>, String> {
+fn align(text: &'static str, steps: &'static [Step]) -> Result<Vec<Passage>, AlignError> {
     // 每個位置也是前一段群的結尾。保留分隔符，讓所有切片相接可還原全文。
     let mut starts = Vec::with_capacity(steps.len() + 1);
     let mut byte = 0;
@@ -99,10 +129,10 @@ fn align(text: &'static str, steps: &'static [Step]) -> Result<Vec<Passage>, Str
         byte += paragraph.len();
     }
     if let Some(missing) = steps.get(starts.len()) {
-        return Err(format!("講稿段首無法對應「{}」", missing.anchor));
+        return Err(AlignError::MissingAnchor(missing.anchor));
     }
     if starts.first() != Some(&(0, 0)) {
-        return Err("導讀缺少開篇段落".into());
+        return Err(AlignError::MissingOpening);
     }
     starts.push((paragraph_count, byte));
     Ok(steps
@@ -140,6 +170,21 @@ mod tests {
                 passage.step.anchor
             );
         }
+    }
+
+    #[test]
+    fn misaligned_outlines_report_which_anchor_failed() {
+        const OPENING: &[Step] = &[step("甲", Role::Claim, "")];
+        const LATE_START: &[Step] = &[step("乙", Role::Claim, "")];
+        const UNKNOWN: &[Step] = &[step("甲", Role::Claim, ""), step("丙", Role::Claim, "")];
+        assert_eq!(align("甲\n\n乙", OPENING).map(|p| p.len()), Ok(1));
+        assert_eq!(
+            align("甲\n\n乙", LATE_START).err(),
+            Some(AlignError::MissingOpening)
+        );
+        let error = align("甲\n\n乙", UNKNOWN).err();
+        assert_eq!(error, Some(AlignError::MissingAnchor("丙")));
+        assert_eq!(error.unwrap().to_string(), "講稿段首無法對應「丙」");
     }
 
     #[test]
