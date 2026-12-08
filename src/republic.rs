@@ -36,6 +36,7 @@ impl fmt::Display for Tally {
 /// let 結果 = 箱.開票();
 /// 箱.投票("阿海", false).unwrap();
 /// ```
+#[derive(Debug)]
 pub struct 票匭<'a> {
     待投: BTreeSet<&'a str>,
     票數: Tally,
@@ -74,6 +75,7 @@ fn vote(votes: [bool; 3]) -> Result<Tally, &'static str> {
     Ok(ballot.開票())
 }
 
+#[derive(Debug)]
 pub struct Sale {
     pub rule: &'static str,
     pub base_land_value: u64,
@@ -135,6 +137,7 @@ impl LandAccount {
     }
 }
 
+#[derive(Debug)]
 pub struct Story {
     pub election: Tally,
     pub representative: &'static str,

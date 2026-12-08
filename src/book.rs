@@ -69,6 +69,15 @@ pub struct Transcript {
     pub text: &'static str,
 }
 
+/// 除錯輸出只列講演日期，全文仍由 `text` 閱讀。
+impl fmt::Debug for Transcript {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Transcript")
+            .field("date", &self.date)
+            .finish_non_exhaustive()
+    }
+}
+
 macro_rules! transcript {
     ($filename:literal, $date:literal) => {
         Transcript {
@@ -99,7 +108,7 @@ const TRANSCRIPTS: [Transcript; LECTURES.len()] = [
     transcript!("livelihood-4", "1924-08-24"),
 ];
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct Chapter {
     pub principle: Principle,
     pub number: usize,

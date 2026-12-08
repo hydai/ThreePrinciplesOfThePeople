@@ -31,6 +31,7 @@ impl fmt::Display for Role {
     }
 }
 
+#[derive(Debug)]
 pub struct Step {
     pub(crate) anchor: &'static str,
     pub role: Role,
@@ -45,6 +46,7 @@ const fn step(anchor: &'static str, role: Role, claim: &'static str) -> Step {
     }
 }
 
+#[derive(Debug)]
 pub struct Passage {
     pub step: &'static Step,
     pub first_paragraph: usize,

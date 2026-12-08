@@ -13,6 +13,7 @@ use crate::{
 };
 use std::collections::BTreeSet;
 
+#[derive(Debug)]
 pub struct Lecture {
     pub subject: &'static str,
     pub thesis: &'static str,
@@ -20,6 +21,7 @@ pub struct Lecture {
     pub scenarios: [Scenario; 2],
 }
 
+#[derive(Debug)]
 pub struct Scenario {
     pub label: &'static str,
     evaluate: fn() -> String,

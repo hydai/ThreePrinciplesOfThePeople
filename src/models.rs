@@ -10,7 +10,7 @@ use std::{
 pub type NationalAssembly<'a> = AssemblyState<&'a str>;
 
 /// 名稱可借自批次資料，也可由互動過程自行持有。
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct AssemblyState<Name> {
     clans: BTreeMap<Name, BTreeSet<Name>>,
     joined: BTreeSet<Name>,
@@ -46,7 +46,7 @@ pub fn nationalism_demo() -> String {
 
 /// 民權第六講將對人的選舉、罷免和對法的創制、複決交給人民。
 /// 此處以一項公職和具名的法案記錄人民已議決的結果。
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub enum PopularDecision<'a> {
     Elect(&'a str),
     Recall(&'a str),
@@ -58,7 +58,7 @@ pub enum PopularDecision<'a> {
 pub type Polity<'a> = PolityState<&'a str>;
 
 /// 只有當選人與生效法律需要儲存，其他操作可以借用當下的輸入。
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct PolityState<Name> {
     pub officeholder: Option<Name>,
     laws: BTreeSet<Name>,
@@ -162,7 +162,7 @@ pub fn democracy_demo() -> String {
 }
 
 /// 民生第二講的平均地權。兩個價格均為素地價，建物等人工改良另行補償。
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct LandValuation {
     pub declared: u64,
 }
@@ -183,6 +183,7 @@ impl LandValuation {
 }
 
 /// 民生第二講把對私人所得課稅與發展國營實業並列。此例簡化為單一所得稅率。
+#[derive(Debug)]
 pub enum Enterprise {
     Private { income_tax_percent: u8 },
     Public,

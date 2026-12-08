@@ -19,6 +19,7 @@ pub enum 行動 {
 }
 use 行動::*;
 
+#[derive(Debug)]
 pub struct 行動範圍 {
     pub 想做: BTreeSet<行動>,
     pub 受禁: BTreeSet<行動>,
